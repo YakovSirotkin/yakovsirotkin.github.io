@@ -5,6 +5,7 @@
 Let's assume you are developing an agent for finding a hotel. The first request gives you 42 hotels near the desired location. 
 Now you need to make a request for each hotel to find available rooms. To emulate the load, we will use a FastAPI server that returns the last digit of `item_id` with a hardcoded delay of 1 second.
 
+**`server.py`**
 ```python
 import uvicorn
 import asyncio
@@ -28,6 +29,7 @@ uvicorn.run(app, host="0.0.0.0", port=8000)
 
 Now we create a trivial client that makes requests one by one, output the returned digits to the console and measures elapsed time.
 
+**`linear.py`**
 ```python
 import os
 import time
@@ -59,6 +61,7 @@ All last digits are in order and elapsed time is a little bit bigger than 42 sec
 
 It is better to use `async/await` approach:
 
+**`async.py`**
 ```python
 import os
 import time
@@ -74,12 +77,9 @@ async def async_payload(client, i):
     print(response.text, end="")
 
 async def async_run():
-    client = httpx.AsyncClient()
-    try:
+    async with httpx.AsyncClient() as client:
         tasks = [async_payload(client, i) for i in range(NUMBER_OF_TASKS)]
         await asyncio.gather(*tasks)
-    finally:
-        await client.aclose()
 
 start = time.perf_counter()
 
@@ -102,6 +102,7 @@ Of course, the performance will vary depending on the hardware setup and other r
 
 Now we try to use threads:
 
+**`threads.py`**
 ```python
 import os
 import time
@@ -138,10 +139,11 @@ The output looks something like this:
 
 On my machine, it was even faster than the async approach, though a thorough performance comparison is outside the scope of this article. With a large enough number of tasks, total time won't stay around 1 second: you'll start hitting bottlenecks.
 
-## Matching with Python versions
+## Testing against multiple Python versions
 
 On your machine you work with a relatively new Python version, but what versions are compatible with your code? Many companies still run older versions, sometimes well past their end-of-life date. I suggest using Testcontainers 
 for the compatibility test. Here is a script that tests each approach across multiple Python versions:
+
 
 ```python
 from pathlib import Path
@@ -182,7 +184,7 @@ def main():
 
         print(" | Python", end=" | ")
         for approach in approaches:
-            print(approach.name + " result", end=" | ")
+            print(approach.name + " output", end=" | ")
             print(approach.name + " time", end=" | ")
         print()
         print(" | ---", end=" | ")
@@ -229,9 +231,10 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 ```
 
-It generates a Markdown table with the results, something like this:
+It generates a Markdown table, that looks like this:
 
 | Python | linear result | linear time | async result | async time | threads result | threads time | 
  | --- | --- | --- | --- | --- | --- | --- | 
