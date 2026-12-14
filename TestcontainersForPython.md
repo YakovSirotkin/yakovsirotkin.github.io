@@ -13,13 +13,13 @@ from fastapi import FastAPI
 app = FastAPI()
 
 @app.get("/info/{item_id}")
-async def root(item_id: int):
+async def info(item_id: int):
     await asyncio.sleep(1)
     return item_id % 10
 
 @app.get("/health")
-async def root():
-    return
+async def health():
+    return {"status": "ok"} 
 
 uvicorn.run(app, host="0.0.0.0", port=8000)
 ```
