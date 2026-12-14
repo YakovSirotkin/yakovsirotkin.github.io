@@ -142,7 +142,7 @@ On my machine, it was even faster than the async approach, though a thorough per
 ## Testing against multiple Python versions
 
 On your machine you work with a relatively new Python version, but what versions are compatible with your code? Many companies still run older versions, sometimes well past their end-of-life date. I suggest using Testcontainers 
-for the parameterized compatibility tests, where you can set Python version, different implementations and other parameters configuring environment variables. Our example is very small, so here is a script, that tests each Python versions with three different implementations in a loop:
+for the parametrized compatibility tests, where you can set Python version, different implementations and other parameters configuring environment variables. Our example is very small, so here is a script, that tests each Python versions with three different implementations in a loop:
 
 
 ```python
