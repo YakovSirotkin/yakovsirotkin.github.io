@@ -3,7 +3,7 @@
 >There are many different Python versions, but how can you test your code against all of them?
 
 Let's assume you are developing an agent for finding a hotel. The first request gives you 42 hotels near the desired location. 
-Now you need to make a request for each hotel to find available rooms. To emulate the load, we will use a FastAPI server that returns the last digit of `item_id` with a hardcoded delay of 1 second.
+Now you need to make a request for each hotel to find available rooms. To emulate a slow upstream service, we will use a FastAPI server that returns the last digit of `item_id` with a hardcoded delay of 1 second.
 
 **`server.py`**
 ```python
@@ -20,7 +20,7 @@ async def info(item_id: int):
 
 @app.get("/health")
 async def health():
-    return {"status": "ok"} 
+    return {"status": "ok"}
 
 uvicorn.run(app, host="0.0.0.0", port=8000)
 ```
@@ -55,11 +55,11 @@ The result will be like this:
 012345678901234567890123456789012345678901
 42.5909
 ```
-All last digits are in order and elapsed time is a little bit bigger than 42 seconds.
+All last digits are in order and elapsed time is slightly more than 42 seconds.
 
 ## Async processing
 
-It is better to use `async/await` approach:
+The `async/await` approach performance is much better in this case:
 
 **`async.py`**
 ```python
@@ -96,7 +96,7 @@ The response would be like the following:
 ```
 
 The order is not guaranteed, and the elapsed time is about 1.5 seconds, close to the time of a single request. 
-Of course, the performance will vary depending on the hardware setup and other running tasks on the system.
+The performance will vary depending on the hardware setup and other running tasks on the system.
 
 ## Threads approach
 
@@ -142,9 +142,9 @@ On my machine, it was even faster than the async approach, though a thorough per
 ## Testing against multiple Python versions
 
 On your machine you work with a relatively new Python version, but what versions are compatible with your code? Many companies still run older versions, sometimes well past their end-of-life date. I suggest using Testcontainers 
-for the parametrized compatibility tests, where you can set Python version, different implementations and other parameters configuring environment variables. Our example is very small, so here is a script, that tests each Python versions with three different implementations in a loop:
+for the parametrized compatibility tests, where you can set Python version, different implementations and other parameters configuring environment variables. Our example is very small, so here is a script that tests each Python version with three different implementations in a loop:
 
-
+**`run_matrix.py`**
 ```python
 from pathlib import Path
 
@@ -259,7 +259,7 @@ If you're on 3.14 now, start testing against 3.15 before upgrading becomes an ur
 
 ## Testcontainers perspective
 
-Of course, this is a toy example. But if you deploy to Kubernetes, you ship not only your code, you ship the base container with it. And sometimes you must change the base container because of security reasons. A company might switch vendors, which can force even the underlying operating system to change. Python, Node.js, Java, Go, even Rust require periodic version updates. And this is only the tip of the iceberg: libraries keep changing, and even your own microservices sometimes have to work with different versions of each other.
+This is a toy example. But if you deploy to Kubernetes, you ship not only your code, you ship the base container with it. And sometimes you must change the base container because of security reasons. A company might switch vendors, which can force even the underlying operating system to change. Python, Node.js, Java, Go, and even Rust require periodic version updates. And this is only the tip of the iceberg: libraries keep changing, and even your own microservices sometimes have to work with different versions of each other.
 
 For complex systems, maintaining VMs for every supported combination is a headache. Testcontainers offers a practical way to write parametrized tests across different configurations.
 
