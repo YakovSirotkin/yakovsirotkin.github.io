@@ -92,7 +92,7 @@ print("%.4f" % (time.perf_counter() - start))
 The response would be like the following:
 ```
 012342345678956789012345678901012345678901
-1.5528
+1.2296
 ```
 
 The order is not guaranteed, and the elapsed time is about 1.5 seconds, close to the time of a single request. 
@@ -184,7 +184,7 @@ def main():
 
         print(" | Python", end=" | ")
         for approach in approaches:
-            print(approach.name + " output", end=" | ")
+            print(approach.name + " status", end=" | ")
             print(approach.name + " time", end=" | ")
         print()
         print(" | ---", end=" | ")
@@ -222,16 +222,14 @@ def main():
                         # print("error: " + full, end=" | ")
                         print("", end=" | ")
                     else:
-                        result = previous_line
-                        if len(result) != 42:
-                            print("WRONG RESULT: " + result, end=" | ")
+                        if len(previous_line) != 42:
+                            print("WRONG OUTPUT: " + previous_line, end=" | ")
                         else:
-                            print(result[0:10] + "...", end=" | ")
+                            print("OK", end=" | ")
                         print(last_line, end=" | ")
 
 if __name__ == "__main__":
     main()
-
 ```
 
 It generates a Markdown table, that looks like this:
