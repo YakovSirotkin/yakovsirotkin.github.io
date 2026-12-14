@@ -141,8 +141,7 @@ On my machine, it was even faster than the async approach, though a thorough per
 
 ## Testing against multiple Python versions
 
-On your machine you work with a relatively new Python version, but what versions are compatible with your code? Many companies still run older versions, sometimes well past their end-of-life date. I suggest using Testcontainers 
-for the parametrized compatibility tests, where the Python version, the implementation and other settings are passed in as environment variables. Our example is very small, so here is a script that tests each Python version with three different implementations in a loop:
+On your machine you work with a relatively new Python version, but what versions are compatible with your code? Many companies still run older versions, sometimes well past their end-of-life date. Our example is very small, so here is a script that tests each Python version with three different implementations in a loop:
 
 **`run_matrix.py`**
 ```python
@@ -259,6 +258,4 @@ If you're on 3.14 now, start testing against 3.15 before upgrading becomes an ur
 
 This is a toy example. But if you deploy to Kubernetes, you ship not only your code but also the base container with it. And sometimes you must change the base container because of security reasons. A company might switch vendors, which can force even the underlying operating system to change. Python, Node.js, Java, Go, and even Rust require periodic version updates. And this is only the tip of the iceberg: libraries keep changing, and even your own microservices sometimes have to work with different versions of each other.
 
-For complex systems, maintaining VMs for every supported combination is a headache. Testcontainers offers a practical way to write parametrized tests across different configurations. For CI it's much easier to manage tests that run on a single node instead of a cluster. Docker Compose can also run a lot of containers, but it is not that easy to use in the tests.
-
-[^1]: `asyncio` was introduced in Python 3.4, but sample code for Python 3.4-3.6 is out of scope of this article
+Testcontainers allows to deploy complex configurations on a single node with a full control of all parameters. It can be a great value both for CI and for development. 
