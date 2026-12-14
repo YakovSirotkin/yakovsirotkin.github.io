@@ -3,7 +3,7 @@
 >There are many different Python versions, but how can you test your code against all of them?
 
 Let's assume you are developing an agent for finding a hotel. The first request gives you 42 hotels near the desired location. 
-Now you need to make a request for each hotel to find available rooms. To emulate the load, we will use a FastAPI server that returns the last digit of `item_id` in the request with the hardcoded delay of 1 second.
+Now you need to make a request for each hotel to find available rooms. To emulate the load, we will use a FastAPI server that returns the last digit of `item_id` with a hardcoded delay of 1 second.
 
 ```python
 import uvicorn
@@ -26,7 +26,7 @@ uvicorn.run(app, host="0.0.0.0", port=8000)
 
 ## Linear processing
 
-Now we create a trivial client that makes requests one by one, output the returned digits to the console and measures time.
+Now we create a trivial client that makes requests one by one, output the returned digits to the console and measures elapsed time.
 
 ```python
 import os
@@ -57,7 +57,7 @@ All last digits are in order and elapsed time is a little bit bigger than 42 sec
 
 ## Async processing
 
-The better approach is to use `async/await` approach:
+It is better to use `async/await` approach:
 
 ```python
 import os
@@ -130,20 +130,18 @@ print()
 print("%.4f" % (time.perf_counter() - start))
 ```
 
-The response would be like the following:
+The output looks something like this:
 ```
 120345687910243567809123456879401235798601
 1.0779
 ```
 
-On my machine it was even faster than the async approach, but performance comparison is beyond this article. 
-With the number of tasks large enough, the total time will not be around 1 second, you will encounter bottlenecks.
+On my machine, it was even faster than the async approach, though a thorough performance comparison is outside the scope of this article. With a large enough number of tasks, total time won't stay around 1 second: you'll start hitting bottlenecks.
 
 ## Matching with Python versions
 
-On your machine you work with a relatively new Python version, but what versions are compatible with your code? A lot of companies 
-are trying to use old versions, sometimes after their end-of-life date. I suggest using Testcontainers 
-for the compatibility test. Here is the script that checks different approaches against different Python versions:
+On your machine you work with a relatively new Python version, but what versions are compatible with your code? Many companies still run older versions, sometimes well past their end-of-life date. I suggest using Testcontainers 
+for the compatibility test. Here is a script that tests each approach across multiple Python versions:
 
 ```python
 from pathlib import Path
@@ -251,14 +249,15 @@ It generates a Markdown table with the results, something like this:
  | 3.14 | 0123456789... | 42.1897 | 4901234587... | 1.3950 | 3120495708... | 1.1336 | 
  | 3.15 | 0123456789... | 54.9411 | 5280132416... | 1.2257 | 0512746938... | 1.0826 |
 
-Here you can see that all combinations work fine, except for an async approach with Python 3.6 and below[^1]. Of course, this is nothing like a complete test suite; HTTPX library installed for Python 3.7 is different from installed for Python 3.15.
+Most combinations succeed here, except for the async approach on Python 3.6 and earlier[^1]. Of course, this isn't a comprehensive test suit; the HTTPX version installed on Python 3.7 differs from the one installed on Python 3.15.
 
-Many developers would rather pin a Python version forever, but there is no such an option: each version has an end-of-life date on it. If you use 3.14 now, start running tests on 3.15 before this is a top priority. I think it's better to avoid challenging migrations that stop everything else.  
+Many developers would rather pin a Python version indefinitely, but that isn't really an option since every version eventually reaches end-of-life.
+If you're on 3.14 now, start testing against 3.15 before upgrading becomes an urgent fire drill. It's much easier to stay ahead of upgrades than to do a disruptive migration that halts other work.
 
 ## Testcontainers perspective
 
-Of course, this is a toy example. But if you deploy to Kubernetes, you ship not only your code, you ship the base container with it. And for security reasons the base container can be changed, it is a variable. Company can make a deal with another vendor, and it can be required to change even the operating system. Not only Python versions are changing; Node.js, Java, Go, even Rust are changing. And this is only the tip of the iceberg: libraries are changing, your own microservices sometimes need to work with different versions of each other.    
+Of course, this is a toy example. But if you deploy to Kubernetes, you ship not only your code, you ship the base container with it. And sometimes you must change the base container because of security reasons. A company might switch vendors and it would be required to change even the underlying operating system. Not only Python, Node.js, Java, Go, even Rust require periodical version updates. And this is only the tip of the iceberg: libraries keep changing, and even your own microservices sometimes have to work with different versions of each other.
 
-For the complex software systems maintaining VMs for every supported combination can be a real nightmare. Testcontainers are a practical approach to develop parametrized tests that can cover different configurations. 
+For complex systems, maintaining VMs for every supported combination is a headache. Testcontainers offer a practical way to write parametrized tests across different configurations.
 
 [^1]: `asyncio` was introduced in Python 3.4, but modern idiomatic code doesn't work there.
