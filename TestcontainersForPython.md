@@ -1,4 +1,4 @@
-# Using Testcontainers to test different approaches to concurrency in Python
+# Using Testcontainers for testing different Python versions
 *December 14, 2026*
 >There are many different Python versions, but how can you test your code against all of them?
 
@@ -142,7 +142,7 @@ On my machine, it was even faster than the async approach, though a thorough per
 ## Testing against multiple Python versions
 
 On your machine you work with a relatively new Python version, but what versions are compatible with your code? Many companies still run older versions, sometimes well past their end-of-life date. I suggest using Testcontainers 
-for the compatibility test. Here is a script that tests each approach across multiple Python versions:
+for the parameterized compatibility tests, where you can set Python version, different implementations and other parameters configuring environment variables. Our example is very small, so here is a script, that tests each Python versions with three different implementations in a loop:
 
 
 ```python
@@ -252,15 +252,15 @@ It generates a Markdown table, that looks like this:
  | 3.14 | 0123456789... | 42.1897 | 4901234587... | 1.3950 | 3120495708... | 1.1336 | 
  | 3.15 | 0123456789... | 54.9411 | 5280132416... | 1.2257 | 0512746938... | 1.0826 |
 
-Most combinations succeed here, except for the async approach on Python 3.6 and earlier[^1]. Of course, this isn't a comprehensive test suit; the HTTPX version installed on Python 3.7 differs from the one installed on Python 3.15.
+Most combinations succeed here, except for the async approach on Python 3.6 and earlier[^1]. Of course, this isn't a comprehensive test suite; the HTTPX version installed on Python 3.7 differs from the one installed on Python 3.15.
 
 Many developers would rather pin a Python version indefinitely, but that isn't really an option since every version eventually reaches end-of-life.
 If you're on 3.14 now, start testing against 3.15 before upgrading becomes an urgent fire drill. It's much easier to stay ahead of upgrades than to do a disruptive migration that halts other work.
 
 ## Testcontainers perspective
 
-Of course, this is a toy example. But if you deploy to Kubernetes, you ship not only your code, you ship the base container with it. And sometimes you must change the base container because of security reasons. A company might switch vendors and it would be required to change even the underlying operating system. Not only Python, Node.js, Java, Go, even Rust require periodical version updates. And this is only the tip of the iceberg: libraries keep changing, and even your own microservices sometimes have to work with different versions of each other.
+Of course, this is a toy example. But if you deploy to Kubernetes, you ship not only your code, you ship the base container with it. And sometimes you must change the base container because of security reasons. A company might switch vendors, which can force even the underlying operating system to change. Python, Node.js, Java, Go, even Rust require periodic version updates. And this is only the tip of the iceberg: libraries keep changing, and even your own microservices sometimes have to work with different versions of each other.
 
-For complex systems, maintaining VMs for every supported combination is a headache. Testcontainers offer a practical way to write parametrized tests across different configurations.
+For complex systems, maintaining VMs for every supported combination is a headache. Testcontainers offers a practical way to write parametrized tests across different configurations.
 
-[^1]: `asyncio` was introduced in Python 3.4, but modern idiomatic code doesn't work there.
+[^1]: `asyncio` was introduced in Python 3.4, but sample code for Python 3.4 - 3.6 out of scope of this article
