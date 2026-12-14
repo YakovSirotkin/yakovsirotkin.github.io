@@ -59,7 +59,7 @@ All last digits are in order and elapsed time is slightly more than 42 seconds.
 
 ## Async processing
 
-The `async/await` approach performance is much better in this case:
+The `async/await` approach is much faster here:
 
 **`async.py`**
 ```python
@@ -95,7 +95,7 @@ The response would be like the following:
 1.2296
 ```
 
-The order is not guaranteed, and the elapsed time is about 1.5 seconds, close to the time of a single request. 
+The order is not guaranteed, and the elapsed time is slightly more than 1 second, close to the time of a single request. 
 The performance will vary depending on the hardware setup and other running tasks on the system.
 
 ## Threads approach
@@ -142,7 +142,7 @@ On my machine, it was even faster than the async approach, though a thorough per
 ## Testing against multiple Python versions
 
 On your machine you work with a relatively new Python version, but what versions are compatible with your code? Many companies still run older versions, sometimes well past their end-of-life date. I suggest using Testcontainers 
-for the parametrized compatibility tests, where you can set Python version, different implementations and other parameters configuring environment variables. Our example is very small, so here is a script that tests each Python version with three different implementations in a loop:
+for the parametrized compatibility tests, where the Python version, the implementation and other settings are passed in as environment variables. Our example is very small, so here is a script that tests each Python version with three different implementations in a loop:
 
 **`run_matrix.py`**
 ```python
@@ -232,33 +232,33 @@ if __name__ == "__main__":
     main()
 ```
 
-It generates a Markdown table, that looks like this:
+It generates a Markdown table that looks like this:
 
-| Python | linear result | linear time | async result | async time | threads result | threads time | 
+ | Python | linear status | linear time | async status | async time | threads status | threads time | 
  | --- | --- | --- | --- | --- | --- | --- | 
- | 3.3 | 0123456789... | 42.2135 | PROCESS FAILED |  | 0136287549... | 1.1500 | 
- | 3.4 | 0123456789... | 42.2192 | PROCESS FAILED |  | 1056472398... | 1.1218 | 
- | 3.5 | 0123456789... | 60.0120 | PROCESS FAILED |  | 0367142589... | 1.1244 | 
- | 3.6 | 0123456789... | 42.2154 | PROCESS FAILED |  | 2415360921... | 1.1571 | 
- | 3.7 | 0123456789... | 42.1982 | 0123456789... | 1.3295 | 2710436859... | 1.1699 | 
- | 3.8 | 0123456789... | 42.1901 | 2104763890... | 1.3234 | 2304174356... | 1.1025 | 
- | 3.9 | 0123456789... | 42.1787 | 1023486597... | 1.6724 | 0628157943... | 1.1615 | 
- | 3.10 | 0123456789... | 42.2471 | 0132547869... | 1.3770 | 9413026208... | 1.1196 | 
- | 3.11 | 0123456789... | 42.1710 | 0124536780... | 1.1762 | 0132475896... | 1.1580 | 
- | 3.12 | 0123456789... | 42.1674 | 0124536793... | 1.2226 | 0251463789... | 1.1076 | 
- | 3.13 | 0123456789... | 42.1657 | 6024135923... | 1.3000 | 0432168579... | 1.1526 | 
- | 3.14 | 0123456789... | 42.1897 | 4901234587... | 1.3950 | 3120495708... | 1.1336 | 
- | 3.15 | 0123456789... | 54.9411 | 5280132416... | 1.2257 | 0512746938... | 1.0826 |
+ | 3.3 | OK | 42.2752 | PROCESS FAILED |  | OK | 1.2119 | 
+ | 3.4 | OK | 42.2438 | PROCESS FAILED |  | OK | 1.1644 | 
+ | 3.5 | OK | 42.2871 | PROCESS FAILED |  | OK | 1.1930 | 
+ | 3.6 | OK | 42.2473 | PROCESS FAILED |  | OK | 1.1099 | 
+ | 3.7 | OK | 42.2317 | OK | 1.1691 | OK | 1.1090 | 
+ | 3.8 | OK | 42.2262 | OK | 1.2655 | OK | 1.1674 | 
+ | 3.9 | OK | 42.2459 | OK | 1.2341 | OK | 1.2131 | 
+ | 3.10 | OK | 42.2539 | OK | 1.1924 | OK | 1.2072 | 
+ | 3.11 | OK | 42.2536 | OK | 1.2007 | OK | 1.0916 | 
+ | 3.12 | OK | 42.2078 | OK | 1.2194 | OK | 1.0906 | 
+ | 3.13 | OK | 42.2460 | OK | 1.2033 | OK | 1.0826 | 
+ | 3.14 | OK | 42.2340 | OK | 1.2911 | OK | 1.0965 | 
+ | 3.15 | OK | 42.2382 | OK | 1.2301 | OK | 1.0946 | 
 
-Most combinations succeed here, except for the async approach on Python 3.6 and earlier[^1]. Of course, this isn't a comprehensive test suite; the HTTPX version installed on Python 3.7 differs from the one installed on Python 3.15.
+Most combinations succeed here, but out implementation of the async approach does not work on Python 3.6 and earlier[^1]. Of course, this isn't a comprehensive test suite; the HTTPX version installed on Python 3.7 differs from the one installed on Python 3.15.
 
 Many developers would rather pin a Python version indefinitely, but that isn't really an option since every version eventually reaches end-of-life.
 If you're on 3.14 now, start testing against 3.15 before upgrading becomes an urgent fire drill. It's much easier to stay ahead of upgrades than to do a disruptive migration that halts other work.
 
 ## Testcontainers perspective
 
-This is a toy example. But if you deploy to Kubernetes, you ship not only your code, you ship the base container with it. And sometimes you must change the base container because of security reasons. A company might switch vendors, which can force even the underlying operating system to change. Python, Node.js, Java, Go, and even Rust require periodic version updates. And this is only the tip of the iceberg: libraries keep changing, and even your own microservices sometimes have to work with different versions of each other.
+This is a toy example. But if you deploy to Kubernetes, you ship not only your code but also the base container with it. And sometimes you must change the base container because of security reasons. A company might switch vendors, which can force even the underlying operating system to change. Python, Node.js, Java, Go, and even Rust require periodic version updates. And this is only the tip of the iceberg: libraries keep changing, and even your own microservices sometimes have to work with different versions of each other.
 
-For complex systems, maintaining VMs for every supported combination is a headache. Testcontainers offers a practical way to write parametrized tests across different configurations.
+For complex systems, maintaining VMs for every supported combination is a headache. Testcontainers offers a practical way to write parametrized tests across different configurations. For CI it's much easier to manage tests that run on a single node instead of a cluster. Docker Compose can also run a lot of containers, but it is not that easy to use in the tests.
 
-[^1]: `asyncio` was introduced in Python 3.4, but sample code for Python 3.4 - 3.6 out of scope of this article
+[^1]: `asyncio` was introduced in Python 3.4, but sample code for Python 3.4-3.6 is out of scope of this article
