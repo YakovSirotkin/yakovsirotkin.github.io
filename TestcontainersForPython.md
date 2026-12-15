@@ -259,3 +259,5 @@ If you're on 3.14 now, start testing against 3.15 before upgrading becomes an ur
 This is a toy example. But if you deploy to Kubernetes, you ship not only your code but also the base container with it. And sometimes you must change the base container because of security reasons. A company might switch vendors, which can force even the underlying operating system to change. Python, Node.js, Java, Go, and even Rust require periodic version updates. And this is only the tip of the iceberg: libraries keep changing, and even your own microservices sometimes have to work with different versions of each other.
 
 Testcontainers allows to deploy complex configurations on a single node with a full control of all parameters. It can be a great value both for CI and for development. 
+
+[^1]: `asyncio` was introduced in Python 3.4, but sample code for Python 3.4-3.6 is out of scope of this article
