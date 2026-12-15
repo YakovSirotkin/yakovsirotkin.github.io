@@ -261,5 +261,5 @@ This is a toy example. But if you deploy to Kubernetes, you ship not only your c
 Testcontainers lets you deploy complex configurations on a single node with a full control of all parameters. It can be a great value both for CI and for development. 
 
 
-
+___
 [^1]: *Python 3.3 is not supported by `asyncio`, it was introduced only in Python 3.4, but sample code for Python 3.4-3.6 is out of scope of this article.*
