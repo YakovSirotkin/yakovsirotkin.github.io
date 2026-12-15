@@ -262,4 +262,4 @@ Testcontainers lets you deploy complex configurations on a single node with full
 
 
 ___
-[^1]: *`asyncio` doesn't exist in Python 3.3 (it was introduced in 3.4), and `asyncio.run()` was introduced only in Python 3.7*
+[^1]: *`asyncio` doesn't exist in Python 3.3 (it was introduced in 3.4), and `asyncio.run()` was introduced only in Python 3.7.*
