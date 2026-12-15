@@ -252,13 +252,13 @@ It generates a Markdown table that looks like this:
 Most combinations succeed here, but our implementation of the async approach does not work on Python 3.6 and earlier[^1]. Of course, this isn't a comprehensive test suite; the HTTPX version installed on Python 3.7 differs from the one installed on Python 3.15.
 
 Many developers would rather pin a Python version indefinitely, but that isn't really an option since every version eventually reaches end-of-life.
-If you're on 3.14 now, start testing also against 3.15 before upgrading becomes an urgent fire drill. It's much easier to stay ahead of upgrades than to do a disruptive migration that halts other work.
+If you're on 3.14 now, start testing against 3.15 as well before upgrading becomes an urgent fire drill. It's much easier to stay ahead of upgrades than to do a disruptive migration that halts other work.
 
 ## Testcontainers perspective
 
 This is a toy example. But if you deploy to Kubernetes, you ship not only your code but also the base container with it. And sometimes you must change the base container because of security reasons. A company might switch vendors, which can force even the underlying operating system to change. Python, Node.js, Java, Go, and even Rust require periodic version updates. And this is only the tip of the iceberg: libraries keep changing, and even your own microservices sometimes have to work with different versions of each other.
 
-Testcontainers lets you deploy complex configurations on a single node with a full control over all parameters. It can be a great value both for CI and for development. 
+Testcontainers lets you deploy complex configurations on a single node with full control over all parameters. It can be of great value both for CI and for development. 
 
 
 ___
